@@ -27,5 +27,6 @@ public class ActionButton extends JButton {
         this.actionButton.setText(text);
         this.actionButton.setFont(new Font("David", Font.BOLD, 30));
         this.actionButton.setFocusPainted(false);
+        this.actionButton.setFocusable(false);
     }
 }

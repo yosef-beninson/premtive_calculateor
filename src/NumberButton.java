@@ -14,6 +14,7 @@ public class NumberButton extends JButton {
         this.numberButton.setText(text);
         this.numberButton.setFont(new Font("David", Font.BOLD, 30));
         this.numberButton.setFocusPainted(false);
+        this.numberButton.setFocusable(false);
     }
 
 }

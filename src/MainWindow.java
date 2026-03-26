@@ -1,16 +1,20 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 public class MainWindow extends JPanel implements FinalArguments {
-    private static JFrame mainWindow;
+    public static JFrame mainWindow;
     public static String equation;
     public static String answer;//for Ans button
     private static JLabel displayProblem;
+    public static KeyListener myListener;
 
     public static void setEquation(String equation) {
         MainWindow.equation = equation;
         displayProblem.setText(MainWindow.getEquation());
     }
+
     public static String getEquation() {
         return MainWindow.equation;
     }
@@ -84,5 +88,86 @@ public class MainWindow extends JPanel implements FinalArguments {
         buttonPanel.add(closeBracket.numberButton);
         mainWindow.add(buttonPanel);
         mainWindow.repaint();
+        myListener = new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.isShiftDown()){
+                    switch (e.getKeyCode()){
+                        case KeyEvent.VK_8:
+                            MainWindow.setEquation(MainWindow.getEquation() + "*");
+                            return;
+                        case KeyEvent.VK_EQUALS:
+                            MainWindow.setEquation(MainWindow.getEquation() + "+");
+                            return;
+                        case KeyEvent.VK_9:
+                            MainWindow.setEquation(MainWindow.getEquation() + "(");
+                            return;
+                        case KeyEvent.VK_0:
+                            MainWindow.setEquation(MainWindow.getEquation() + ")");
+                            return;
+                    }
+                }
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_0:
+                        MainWindow.setEquation(MainWindow.getEquation() + "0");
+                        break;
+                    case KeyEvent.VK_1:
+                        MainWindow.setEquation(MainWindow.getEquation() + "1");
+                        break;
+                    case KeyEvent.VK_2:
+                        MainWindow.setEquation(MainWindow.getEquation() + "2");
+                        break;
+                    case KeyEvent.VK_3:
+                        MainWindow.setEquation(MainWindow.getEquation() + "3");
+                        break;
+                    case KeyEvent.VK_4:
+                        MainWindow.setEquation(MainWindow.getEquation() + "4");
+                        break;
+                    case KeyEvent.VK_5:
+                        MainWindow.setEquation(MainWindow.getEquation() + "5");
+                        break;
+                    case KeyEvent.VK_6:
+                        MainWindow.setEquation(MainWindow.getEquation() + "6");
+                        break;
+                    case KeyEvent.VK_7:
+                        MainWindow.setEquation(MainWindow.getEquation() + "7");
+                        break;
+                    case KeyEvent.VK_8:
+                        MainWindow.setEquation(MainWindow.getEquation() + "8");
+                        break;
+                    case KeyEvent.VK_9:
+                        MainWindow.setEquation(MainWindow.getEquation() + "9");
+                        break;
+                    case KeyEvent.VK_DELETE, KeyEvent.VK_BACK_SPACE:
+                        if (MainWindow.getEquation().isEmpty())
+                            return;
+                        MainWindow.setEquation(MainWindow.getEquation().substring(0, MainWindow.getEquation().length() - 1));
+                        break;
+                    case KeyEvent.VK_SLASH:
+                        MainWindow.setEquation(MainWindow.getEquation() + "/");
+                        break;
+                    case KeyEvent.VK_MINUS:
+                        MainWindow.setEquation(MainWindow.getEquation() + "-");
+                        break;
+                    case KeyEvent.VK_ENTER,KeyEvent.VK_EQUALS:
+                        String result = Calculate.solveEquation(MainWindow.getEquation());
+                        MainWindow.setEquation(result);
+                        MainWindow.setAnswer(result);
+                    default:
+
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+
+            }
+        };
+        mainWindow.addKeyListener(myListener);
     }
 }
