@@ -15,6 +15,8 @@ public class ActionButton extends JButton {
             } else if (text.equals("C")) {
                 MainWindow.setEquation("");
             } else if (text.equals("Del")) {
+                if (MainWindow.getEquation().length()==0)
+                    return;
                 MainWindow.setEquation(MainWindow.getEquation().substring(0, MainWindow.getEquation().length() - 1));
             } else if (text.equals("Ans")) {
                 MainWindow.setEquation(MainWindow.getEquation() + "" + MainWindow.answer);
