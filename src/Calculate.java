@@ -1,82 +1,7 @@
-import com.sun.source.tree.IfTree;
-
 import java.util.Objects;
 
 public abstract class Calculate {
 
-
-//    public static String calculate(String equation) {
-//        double part1 = 0;
-//        double part2 = 0;
-//        if (equation.charAt(0) == '-')
-//            return calculateNegativeNumbers(equation);
-//        if (equation.contains("/")) {
-//            part1 = Double.parseDouble(equation.substring(0, equation.indexOf('/')));
-//            part2 = Double.parseDouble(equation.substring(equation.indexOf('/') + 1));
-//            return part1 / part2 + "";
-//        } else if (equation.contains("x")) {
-//            part1 = Double.parseDouble(equation.substring(0, equation.indexOf('x')));
-//            part2 = Double.parseDouble(equation.substring(equation.indexOf('x') + 1));
-//            return part1 * part2 + "";
-//        } else if (equation.contains("-")) {
-//            part1 = Double.parseDouble(equation.substring(0, equation.indexOf('-')));
-//            part2 = Double.parseDouble(equation.substring(equation.indexOf('-') + 1));
-//            return part1 - part2 + "";
-//        } else if (equation.contains("+")) {
-//            part1 = Double.parseDouble(equation.substring(0, equation.indexOf('+')));
-//            part2 = Double.parseDouble(equation.substring(equation.indexOf('+') + 1));
-//            return part1 + part2 + "";
-//        }
-//        return "null";
-//    }
-
-
-//    public static String calculateV2(String equation) {//deprecated
-//        String operation = getOperation(equation);
-//        if (operation.charAt(1)=='0'&&operation.charAt(0)=='-')
-//            calculateNegativeNumbers(equation);
-//        if (operation == null)
-//            return equation;
-//        String part1 = equation.substring(0, equation.indexOf(operation.charAt(0)));
-//        String part2 = equation.substring(equation.indexOf(operation.charAt(0)) + 1);
-//        if (getOperation(part2) != null)
-//            part2 = calculateV2(part2);
-//        return calculate(part1 + "" + operation + "" + part2 + "");
-//    }
-
-//    public static String calculateNegativeNumbers(String equation) {//deprecated
-//        if (equation.charAt(0) != '-')
-//            return -1 + "";
-//        equation = equation.substring(1);
-//        String part1 ="";
-//        String part2 ="";
-//        part2 = equation.substring(part1.length()+1);
-//        if (getOperation(part2)!=null)
-//            part2= calculateV2(part2);
-//        if (equation.contains("/")) {
-//            part1 = (equation.substring(0, equation.indexOf('/')));
-//            part2 = (equation.substring(equation.indexOf('/') + 1));
-//            return -Double.parseDouble(part1)/ Double.parseDouble(part2) + "";
-//        } else if (equation.contains("x")) {
-//            part1 = (equation.substring(0, equation.indexOf('x')));
-//            part2 = (equation.substring(equation.indexOf('x') + 1));
-//            return -Double.parseDouble(part1)* Double.parseDouble(part2) + "";
-//        } else if (equation.contains("-")) {
-//            part1 = (equation.substring(0, equation.indexOf('-')));
-//            part2 = (equation.substring(equation.indexOf('-') + 1));
-//            return -Double.parseDouble(part1)- Double.parseDouble(part2) + "";
-//        } else if (equation.contains("+")) {
-//            part1 = (equation.substring(0, equation.indexOf('+')));
-//            part2 = (equation.substring(equation.indexOf('+') + 1));
-//            return -Double.parseDouble(part1)+ Double.parseDouble(part2) + "";
-//
-//        }
-//        return -1 + "";
-    ////        part1 = equation.substring(0,Integer.parseInt(getOperation(equation).substring(1)));
-
-    /// /        "122-76+7-2"
-    /// /          122 - 81
-//    }
     public static int[] getIndexOfFirstAndLastBracket(String equation) {
         int[] indexes = new int[2];
         indexes[0] = equation.indexOf("(");
@@ -90,6 +15,7 @@ public abstract class Calculate {
         return indexes;
     }
 
+
     public static boolean hasMultiplicationOrDivision(String[] operations) {
         for (int i = 0; i < operations.length; i++) {
             if (Objects.equals(operations[i], "*") || Objects.equals(operations[i], "/"))
@@ -98,7 +24,7 @@ public abstract class Calculate {
         return false;
     }
 
-    public static String[] getFirstOperation(String equation) {
+    public static String[] getFirstOperationAndIndex(String equation) {
         String symbol = "";
         int index = Integer.MAX_VALUE;
         if (equation.contains("+")) {
@@ -129,6 +55,10 @@ public abstract class Calculate {
         return operationThenIndex;
     }
 
+    public static boolean isOperation(char c) {
+        return (!getFirstOperationAndIndex(c + "")[0].isBlank());
+    }
+
     public static String solveEquation(String equation) {
         if (equation.charAt(0) == '-') {
             String temp = "0";
@@ -139,15 +69,14 @@ public abstract class Calculate {
             String tempEquation = equation;
             tempEquation = tempEquation.substring(bracketsIndexes[0] + 1, bracketsIndexes[1]);
             tempEquation = solveEquation(tempEquation);
-            equation = equation.substring(0, bracketsIndexes[0]) + tempEquation + equation.substring(bracketsIndexes[1]+1);
+            equation = equation.substring(0, bracketsIndexes[0]) + (isOperation(equation.charAt(bracketsIndexes[0] - 1)) ? "" : "*") + tempEquation + equation.substring(bracketsIndexes[1] + 1);
         }
-//        need to check, also does not work with multiple parentheses - need to add sub function to get first and last parentheses
         int countOfOperations = 0;
         String tempString = equation;
         while (true) {
-            if (getFirstOperation(tempString)[0].isBlank())
+            if (getFirstOperationAndIndex(tempString)[0].isBlank())
                 break;
-            tempString = tempString.substring(Integer.parseInt(getFirstOperation(tempString)[1]) + 1);
+            tempString = tempString.substring(Integer.parseInt(getFirstOperationAndIndex(tempString)[1]) + 1);
             countOfOperations++;
         }//1+7-8+3
         double[] numbers = new double[countOfOperations + 1];
@@ -155,7 +84,7 @@ public abstract class Calculate {
         int tempIndex = 0;
         tempString = equation;
         for (int i = 0; i < numbers.length; i++) {
-            tempIndex = Integer.parseInt(getFirstOperation(tempString)[1]);
+            tempIndex = Integer.parseInt(getFirstOperationAndIndex(tempString)[1]);
             numbers[i] = Double.parseDouble(tempString.substring(0, (tempIndex == Integer.MAX_VALUE ? tempString.length() : tempIndex)));
             if (tempIndex != Integer.MAX_VALUE) {
                 tempString = tempString.substring(tempIndex + 1);
@@ -163,13 +92,10 @@ public abstract class Calculate {
         }
         tempString = equation;
         for (int i = 0; i < operations.length; i++) {
-            tempIndex = Integer.parseInt(getFirstOperation(tempString)[1]);
-            operations[i] = getFirstOperation(tempString)[0];
+            tempIndex = Integer.parseInt(getFirstOperationAndIndex(tempString)[1]);
+            operations[i] = getFirstOperationAndIndex(tempString)[0];
             tempString = tempString.substring(tempIndex + 1);
-        }//12,51,32,16
-        /// -,*,+
-        //
-
+        }
         while (numbers.length > 1) {
             if (!hasMultiplicationOrDivision(operations))
                 break;

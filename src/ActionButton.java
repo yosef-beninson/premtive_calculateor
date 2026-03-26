@@ -18,7 +18,6 @@ public class ActionButton extends JButton {
                 MainWindow.setEquation(MainWindow.getEquation().substring(0, MainWindow.getEquation().length() - 1));
             } else if (text.equals("Ans")) {
                 MainWindow.setEquation(MainWindow.getEquation() + "" + MainWindow.answer);
-
             }
         });
         this.actionButton.setLayout(null);
@@ -27,5 +26,4 @@ public class ActionButton extends JButton {
         this.actionButton.setFont(new Font("David", Font.BOLD, 30));
         this.actionButton.setFocusPainted(false);
     }
-
 }

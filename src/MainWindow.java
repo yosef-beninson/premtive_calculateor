@@ -39,15 +39,6 @@ public class MainWindow extends JPanel implements FinalArguments {
         buttonPanel.setBounds(0, 80, 470, 520);
         buttonPanel.setBackground(Color.GRAY);
 
-//        NumberButton one = new NumberButton(1,10,40,buttonWidth,buttonHeight);
-//        buttonPanel.add(one);
-//        JButton one = new JButton();
-//        one.setBounds(20,50,60,40);
-//        one.setText("1");
-//
-//        one.setFont(numberFont);
-//        buttonPanel.add(one);
-
         NumberButton one = new NumberButton(1 + "", lineOne, rowTwo, buttonWidth, buttonHeight);
         NumberButton two = new NumberButton(2 + "", lineTwo, rowTwo, buttonWidth, buttonHeight);
         NumberButton three = new NumberButton(3 + "", lineThree, rowTwo, buttonWidth, buttonHeight);
@@ -59,7 +50,7 @@ public class MainWindow extends JPanel implements FinalArguments {
         NumberButton nine = new NumberButton(9 + "", lineThree, rowFour, buttonWidth, buttonHeight);
         NumberButton zero = new NumberButton(0 + "", lineTwo, rowFive, buttonWidth, buttonHeight);
         NumberButton decimalPoint = new NumberButton(".", lineOne, rowFive, buttonWidth, buttonHeight);
-        ActionButton answer = new ActionButton("Ans", lineThree, rowFive, buttonWidth, buttonHeight);
+//        ActionButton answer = new ActionButton("Ans", lineThree, rowFive, buttonWidth, buttonHeight);
         NumberButton addition = new NumberButton("+", lineFour, rowOne, buttonWidth, buttonHeight);
         NumberButton subtraction = new NumberButton("-", lineFour, rowTwo, buttonWidth, buttonHeight);
         NumberButton multiplication = new NumberButton("*", lineFour, rowThree, buttonWidth, buttonHeight);
@@ -69,7 +60,6 @@ public class MainWindow extends JPanel implements FinalArguments {
         ActionButton clear = new ActionButton("C", lineThree, rowFive, buttonWidth, buttonHeight);
         NumberButton openBracket = new NumberButton("(", lineOne, rowOne, buttonWidth, buttonHeight);
         NumberButton closeBracket = new NumberButton(")", lineTwo, rowOne, buttonWidth, buttonHeight);
-
 
         buttonPanel.add(one.numberButton);
         buttonPanel.add(two.numberButton);
@@ -94,6 +84,5 @@ public class MainWindow extends JPanel implements FinalArguments {
         buttonPanel.add(closeBracket.numberButton);
         mainWindow.add(buttonPanel);
         mainWindow.repaint();
-
     }
 }
